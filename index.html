@@ -1,0 +1,202 @@
+<header class="hero-incenso">
+    <div class="cenario-container">
+        <!-- Fumaça Animada -->
+        <div class="fumaca-container">
+            <div class="fumaça fumaça-1"></div>
+            <div class="fumaça fumaça-2"></div>
+            <div class="fumaça fumaça-3"></div>
+        </div>
+
+        <!-- Incenso e Incensário -->
+        <div class="incenso-estrutura">
+            <div class="brasa"></div>
+            <div class="vareta"></div>
+            <div class="incensario"></div>
+        </div>
+    </div>
+
+    <!-- Textos da Capa -->
+    <div class="hero-conteudo">
+        <span class="tagline">✨ Energia & Purificação</span>
+        <h1>Conexão Através do Aroma</h1>
+        <p>Sinta a fumaça sagrada elevar a vibração do seu ambiente e sintonizar sua mente com o momento presente.</p>
+        <a href="#conhecer" class="botao-hero">Explorar Aromas</a>
+    </div>
+</header>
+/* Container Principal da Capa */
+.hero-incenso {
+    background: linear-gradient(135deg, #2d1b4e 0%, #1a0f30 100%); /* Fundo Roxo Místico Escuro */
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 1rem;
+    overflow: hidden;
+    position: relative;
+    color: #ffffff;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* Container do Desenho do Incenso */
+.cenario-container {
+    position: relative;
+    width: 200px;
+    height: 250px;
+    margin-bottom: 2rem;
+}
+
+/* Estrutura do Incenso e Suporte */
+.incenso-estrutura {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* O Incensário (Pratinho de cerâmica/madeira feito em CSS) */
+.incensario {
+    width: 120px;
+    height: 12px;
+    background: #8e6c58; /* Tom amadeirado/cerâmica */
+    border-radius: 0 0 15px 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+
+/* A Vareta de Incenso */
+.vareta {
+    width: 3px;
+    height: 100px;
+    background: linear-gradient(to top, #cda382 20%, #5c4033 100%);
+    transform: rotate(-15deg); /* Inclinação natural */
+    transform-origin: bottom center;
+    margin-bottom: -2px; /* Encaixe no prato */
+}
+
+/* Ponto Vermelho de Brasa Acesa */
+.brasa {
+    position: absolute;
+    top: 135px; /* Alinhado ao topo da vareta inclinada */
+    left: 82px;
+    width: 5px;
+    height: 5px;
+    background: #ff5500;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #ffaa00, 0 0 15px #ff5500;
+    animation: pulsar 2s infinite alternate;
+}
+
+/* --- ANIMAÇÃO DA FUMAÇA --- */
+.fumaca-container {
+    position: absolute;
+    top: 30px;
+    left: 75px; /* Posicionado logo acima da brasa */
+    width: 60px;
+    height: 120px;
+}
+
+.fumaça {
+    position: absolute;
+    bottom: 0;
+    width: 12px;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    filter: blur(5px); /* Efeito embaçado de fumaça */
+    animation: queimar 4s infinite linear;
+}
+
+/* Diferentes mechas de fumaça para parecer real */
+.fumaça-1 {
+    left: 5px;
+    animation-delay: 0s;
+}
+
+.fumaça-2 {
+    left: 15px;
+    animation-delay: 1.3s;
+    width: 16px;
+    animation-duration: 4.5s;
+}
+
+.fumaça-3 {
+    left: 10px;
+    animation-delay: 2.5s;
+    width: 10px;
+    animation-duration: 3.5s;
+}
+
+/* Movimento da fumaça subindo, balançando e sumindo */
+@keyframes queimar {
+    0% {
+        transform: translateY(0) scaleX(1) translateX(0);
+        opacity: 0;
+    }
+    15% {
+        opacity: 0.4;
+    }
+    50% {
+        transform: translateY(-50px) scaleX(1.8) translateX(10px); /* Balanço para a direita */
+        opacity: 0.2;
+    }
+    100% {
+        transform: translateY(-120px) scaleX(2.5) translateX(-15px); /* Dispersão para a esquerda */
+        opacity: 0;
+    }
+}
+
+/* Brasa piscando suavemente */
+@keyframes pulsar {
+    0% { box-shadow: 0 0 4px #ff5500; }
+    100% { box-shadow: 0 0 12px #ffbb00, 0 0 20px #ff5500; }
+}
+
+/* --- TEXTOS E BOTÕES --- */
+.hero-conteudo {
+    text-align: center;
+    max-width: 600px;
+    z-index: 5;
+}
+
+.tagline {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #cca4f7;
+    margin-bottom: 0.5rem;
+    display: inline-block;
+}
+
+.hero-conteudo h1 {
+    font-size: 2.5rem;
+    margin: 0 0 1rem 0;
+    font-family: 'Georgia', serif;
+}
+
+.hero-conteudo p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    opacity: 0.85;
+    margin-bottom: 2rem;
+}
+
+.botao-hero {
+    display: inline-block;
+    background: #cca4f7;
+    color: #1a0f30;
+    padding: 0.8rem 2rem;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(204, 164, 247, 0.3);
+}
+
+.botao-hero:hover {
+    background: #e3cfff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(204, 164, 247, 0.5);
+}
